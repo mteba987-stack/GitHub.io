@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوة زفاف محمد وإيمان</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --parchment: #F5F0E8;
+  --parchment-dark: #EDE5D0;
+  --sage: #7A8C6E;
+  --sage-dark: #4A5C3E;
+  --sage-light: #B8C9A8;
+  --ink: #1C1C1A;
+  --gold: #8B7A4A;
+  --gold-light: #C4B078;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background: #D4CDBC;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ══ PAGE WRAPPER ══ */
+.page {
+  width: 100%;
+  max-width: 680px;
+  background: var(--parchment);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ══ FLORAL BORDER SVG ══ */
+.border-wrap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Corner & edge floral via repeating SVG pattern */
+.border-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 28px solid transparent;
+  border-image: none;
+  background:
+    /* top */ linear-gradient(var(--sage-dark), var(--sage-dark)) top / 100% 5px no-repeat,
+    /* bottom */ linear-gradient(var(--sage-dark), var(--sage-dark)) bottom / 100% 5px no-repeat,
+    /* left */ linear-gradient(var(--sage-dark), var(--sage-dark)) left / 5px 100% no-repeat,
+    /* right */ linear-gradient(var(--sage-dark), var(--sage-dark)) right / 5px 100% no-repeat;
+  pointer-events: none;
+}
+
+/* Floral strip top */
+.floral-strip {
+  width: 100%;
+  height: 80px;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0px, transparent 18px,
+      rgba(74,92,62,0.15) 18px, rgba(74,92,62,0.15) 20px
+    ),
+    linear-gradient(180deg, rgba(120,140,100,0.25) 0%, transparent 100%);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.floral-strip svg { width: 100%; height: 100%; position: absolute; top:0; left:0; }
+
+/* ══ INNER CONTENT ══ */
+.inner {
+  position: relative;
+  z-index: 1;
+  padding: 0 3rem 3rem;
+}
+
+/* ══ BISMILLAH ══ */
+.bismillah {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  color: var(--ink);
+  padding: 2rem 0 0.8rem;
+  line-height: 1.6;
+}
+
+/* ══ QURAN AYAH ══ */
+.ayah-ar {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.1rem, 3.5vw, 1.45rem);
+  line-height: 2.2;
+  color: var(--ink);
+  padding: 0.5rem 0;
+  direction: rtl;
+}
+
+.ayah-en {
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: clamp(0.62rem, 1.8vw, 0.75rem);
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+  color: #4A4A42;
+  padding: 0.5rem 1rem;
+  text-transform: uppercase;
+}
+
+.ayah-ref {
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--sage-dark);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* ══ DIVIDER ══ */
+.div-line {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+.div-line::before, .div-line::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sage-dark), transparent);
+}
+.div-line span {
+  color: var(--sage-dark);
+  font-size: 1rem;
+}
+
+/* ══ SECOND AYAH ══ */
+.ayah2-ar {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  color: var(--ink);
+  line-height: 1.8;
+  direction: rtl;
+  padding: 0.3rem 0;
+}
+
+/* ══ AGREEMENT TEXT ══ */
+.agreement {
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: clamp(0.65rem, 1.9vw, 0.78rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 2.2;
+  margin: 1rem 0;
+}
+
+/* ══ NAMES ══ */
+.names-block {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  color: var(--ink);
+  direction: rtl;
+  margin: 0.5rem 0 1.5rem;
+  line-height: 1.2;
+}
+
+/* ══ COUNTDOWN ══ */
+.countdown-strip {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 1rem 0 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cd-box {
+  background: var(--parchment-dark);
+  border: 1px solid var(--sage-light);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  text-align: center;
+  min-width: 62px;
+}
+
+.cd-num {
+  font-family: 'Amiri', serif;
+  font-size: 1.6rem;
+  color: var(--sage-dark);
+  display: block;
+  line-height: 1;
+}
+
+.cd-lbl {
+  font-size: 0.62rem;
+  color: var(--sage);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/* ══ SECTION: LOCATION ══ */
+.section-head {
+  text-align: center;
+  font-family: 'Amiri', serif;
+  font-size: 1.3rem;
+  color: var(--sage-dark);
+  margin: 2rem 0 0.8rem;
+  direction: rtl;
+}
+
+.location-card {
+  background: white;
+  border: 1px solid var(--sage-light);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.location-card iframe {
+  width: 100%;
+  height: 180px;
+  border: none;
+  display: block;
+}
+
+.location-body {
+  padding: 1rem 1.2rem;
+  text-align: center;
+}
+
+.loc-name {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  color: var(--ink);
+  direction: rtl;
+  margin-bottom: 0.2rem;
+}
+
+.loc-time {
+  font-size: 0.82rem;
+  color: var(--sage);
+  margin-bottom: 0.8rem;
+  direction: rtl;
+}
+
+.btn-map {
+  display: inline-block;
+  background: var(--sage-dark);
+  color: white;
+  padding: 0.55rem 1.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  transition: background 0.3s;
+}
+.btn-map:hover { background: var(--sage); }
+
+/* ══ RSVP FORM ══ */
+.rsvp-card {
+  background: white;
+  border: 1px solid var(--sage-light);
+  border-radius: 14px;
+  padding: 1.8rem 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.form-group { margin-bottom: 1.1rem; }
+
+label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--sage-dark);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--sage-light);
+  border-radius: 8px;
+  background: var(--parchment);
+  font-family: 'Tajawal', sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.3s;
+  direction: rtl;
+}
+
+input:focus, textarea:focus { border-color: var(--sage); }
+textarea { resize: vertical; min-height: 85px; }
+
+.attend-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+
+.attend-opt { position: relative; }
+.attend-opt input[type="radio"] { position: absolute; opacity: 0; width:0; height:0; }
+.attend-opt label {
+  display: flex; align-items: center; justify-content: center;
+  padding: 0.65rem; border: 1.5px solid var(--sage-light);
+  border-radius: 8px; cursor: pointer;
+  font-size: 0.88rem; letter-spacing: 0; color: var(--ink);
+  font-weight: 400; background: var(--parchment);
+  transition: all 0.25s; text-transform: none;
+}
+.attend-opt input[type="radio"]:checked + label {
+  border-color: var(--sage-dark);
+  background: rgba(74,92,62,0.08);
+  color: var(--sage-dark);
+  font-weight: 600;
+}
+.attend-opt label:hover { border-color: var(--sage); }
+
+.btn-submit {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--sage-dark);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 0.3rem;
+  letter-spacing: 0.05em;
+}
+.btn-submit:hover { background: var(--sage); }
+
+/* ══ SUCCESS ══ */
+.success-msg { display: none; text-align: center; padding: 1.5rem; }
+.success-msg.show { display: block; }
+.success-icon { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+.success-title { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--sage-dark); margin-bottom: 0.3rem; }
+.success-sub { font-size: 0.88rem; color: #666; }
+
+/* ══ MSG LIST ══ */
+.msg-card {
+  background: var(--parchment);
+  border: 1px solid var(--sage-light);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 0.6rem;
+  animation: fadeUp 0.4s ease;
+  direction: rtl;
+}
+.msg-sender { font-weight: 600; color: var(--sage-dark); font-size: 0.88rem; margin-bottom: 0.2rem; }
+.msg-text { font-size: 0.88rem; color: var(--ink); line-height: 1.6; }
+
+/* ══ HEART ══ */
+.heart-wrap {
+  text-align: center;
+  font-size: 2.2rem;
+  color: var(--sage-dark);
+  padding: 1.5rem 0 0.5rem;
+  opacity: 0.5;
+}
+
+/* ══ FLORAL CORNERS ══ */
+.corner { position: absolute; z-index: 2; font-size: 2.5rem; opacity: 0.25; pointer-events: none; }
+.corner.tl { top: 6px; right: 6px; transform: rotate(0deg); }
+.corner.tr { top: 6px; left: 6px; transform: rotate(90deg); }
+.corner.bl { bottom: 6px; right: 6px; transform: rotate(270deg); }
+.corner.br { bottom: 6px; left: 6px; transform: rotate(180deg); }
+
+/* ══ ANIMATIONS ══ */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(15px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+.reveal { opacity:0; transform: translateY(20px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform: translateY(0); }
+
+/* ══ RESPONSIVE ══ */
+@media (max-width: 480px) {
+  .inner { padding: 0 1.2rem 2rem; }
+  .attend-options { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Floral border corners decoration -->
+  <div class="corner tl">🌿</div>
+  <div class="corner tr">🌿</div>
+  <div class="corner bl">🌿</div>
+  <div class="corner br">🌿</div>
+
+  <!-- Top floral strip -->
+  <svg width="100%" height="70" viewBox="0 0 680 70" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="display:block; opacity:0.55">
+    <defs>
+      <pattern id="floral" x="0" y="0" width="68" height="70" patternUnits="userSpaceOnUse">
+        <!-- stem -->
+        <line x1="34" y1="0" x2="34" y2="70" stroke="#4A5C3E" stroke-width="1.2"/>
+        <!-- leaves -->
+        <ellipse cx="20" cy="20" rx="12" ry="6" fill="#7A8C6E" transform="rotate(-35,20,20)" opacity="0.7"/>
+        <ellipse cx="48" cy="20" rx="12" ry="6" fill="#7A8C6E" transform="rotate(35,48,20)" opacity="0.7"/>
+        <ellipse cx="16" cy="45" rx="10" ry="5" fill="#4A5C3E" transform="rotate(-25,16,45)" opacity="0.5"/>
+        <ellipse cx="52" cy="45" rx="10" ry="5" fill="#4A5C3E" transform="rotate(25,52,45)" opacity="0.5"/>
+        <!-- flower -->
+        <circle cx="34" cy="8" r="5" fill="#B8C9A8" opacity="0.9"/>
+        <circle cx="34" cy="8" r="2.5" fill="#7A8C6E"/>
+        <!-- small buds -->
+        <circle cx="22" cy="35" r="3" fill="#C4B078" opacity="0.6"/>
+        <circle cx="46" cy="35" r="3" fill="#C4B078" opacity="0.6"/>
+      </pattern>
+    </defs>
+    <rect width="680" height="70" fill="url(#floral)"/>
+    <!-- top border line -->
+    <line x1="0" y1="0" x2="680" y2="0" stroke="#4A5C3E" stroke-width="3"/>
+    <line x1="0" y1="5" x2="680" y2="5" stroke="#4A5C3E" stroke-width="0.8" stroke-dasharray="4,4"/>
+  </svg>
+
+  <div class="inner">
+
+    <!-- BISMILLAH -->
+    <div class="bismillah reveal">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+
+    <!-- AYAH 1 -->
+    <div class="div-line reveal"><span>✦</span></div>
+
+    <div class="ayah-ar reveal">
+      وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا<br>
+      وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+    </div>
+
+    <div class="ayah-en reveal">
+      And of His signs is that He has created mates for you from your own kind,<br>
+      that you may find peace in them and He has set between you love and mercy.<br>
+      Surely there are signs in this for those who reflect.
+    </div>
+    <div class="ayah-ref reveal">Surah Al-Rum 30:21</div>
+
+    <div class="div-line reveal"><span>✦</span></div>
+
+    <!-- AYAH 2 -->
+    <div class="ayah2-ar reveal">وَخَلَقْنَاكُمْ أَزْوَاجًا</div>
+    <div class="ayah-en reveal">And We Created You In Pairs</div>
+    <div class="ayah-ref reveal">Quran: 78:8</div>
+
+    <div class="div-line reveal"><span>✦</span></div>
+
+    <!-- AGREEMENT -->
+    <div class="agreement reveal">
+      The Agreement Was Made On 21/11/2025<br>
+      To Certify The Marriage 8/8/2026
+    </div>
+
+    <!-- NAMES -->
+    <div class="names-block reveal">محمد ♡ إيمان</div>
+
+    <!-- COUNTDOWN -->
+    <div style="text-align:center; font-size:0.72rem; color:var(--sage); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:0.5rem;" class="reveal">العد التنازلي للفرح</div>
+    <div class="countdown-strip reveal">
+      <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-lbl">يوم</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-hrs">--</span><span class="cd-lbl">ساعة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-min">--</span><span class="cd-lbl">دقيقة</span></div>
+      <div class="cd-box"><span class="cd-num" id="cd-sec">--</span><span class="cd-lbl">ثانية</span></div>
+    </div>
+
+    <div class="div-line reveal" style="margin-top:1.8rem"><span>🌿</span></div>
+
+    <!-- LOCATION -->
+    <div class="section-head reveal">📍 مكان الفرح</div>
+    <div class="location-card reveal">
+      <iframe
+        src="https://maps.google.com/maps?q=دار+الامداد+التموين&output=embed&z=15"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="location-body">
+        <div class="loc-name">دار الامداد التموين</div>
+        <div class="loc-time">السبت ٨ أغسطس ٢٠٢٦ &nbsp;·&nbsp; من السابعة مساءً</div>
+        <a class="btn-map" href="https://maps.app.goo.gl/yNoVmCNg34ziY8FF7" target="_blank">🗺️ افتح في خرائط Google</a>
+      </div>
+    </div>
+
+    <div class="div-line reveal"><span>🌿</span></div>
+
+    <!-- RSVP -->
+    <div class="section-head reveal">💌 تأكيد الحضور</div>
+    <div class="rsvp-card reveal">
+      <div id="form-area">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" id="f-name" placeholder="اكتب اسمك هنا..."/>
+        </div>
+        <div class="form-group">
+          <label>هل ستحضر؟</label>
+          <div class="attend-options">
+            <div class="attend-opt">
+              <input type="radio" name="attend" id="att-yes" value="yes">
+              <label for="att-yes">✅ هحضر بإذن الله</label>
+            </div>
+            <div class="attend-opt">
+              <input type="radio" name="attend" id="att-no" value="no">
+              <label for="att-no">❌ مش هينفع أحضر</label>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>رسالة تهنئة (اختياري)</label>
+          <textarea id="f-msg" placeholder="اكتب تهنئتك هنا... 🌹"></textarea>
+        </div>
+        <button class="btn-submit" onclick="submitRSVP()">إرسال ✨</button>
+      </div>
+      <div class="success-msg" id="success-area">
+        <span class="success-icon">🎊</span>
+        <div class="success-title" id="success-title">شكراً!</div>
+        <p class="success-sub" id="success-sub"></p>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div id="msg-list" style="margin-top:1rem"></div>
+
+    <!-- HEART -->
+    <div class="heart-wrap reveal">♡</div>
+
+  </div><!-- /inner -->
+
+  <!-- Bottom floral strip (flipped) -->
+  <svg width="100%" height="70" viewBox="0 0 680 70" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" style="display:block; opacity:0.55; transform: scaleY(-1)">
+    <rect width="680" height="70" fill="url(#floral)"/>
+    <line x1="0" y1="0" x2="680" y2="0" stroke="#4A5C3E" stroke-width="3"/>
+    <line x1="0" y1="5" x2="680" y2="5" stroke="#4A5C3E" stroke-width="0.8" stroke-dasharray="4,4"/>
+  </svg>
+
+</div><!-- /page -->
+
+<script>
+/* ── Countdown ── */
+function updateCountdown() {
+  const wedding = new Date('2026-08-08T19:00:00');
+  const now = new Date();
+  const diff = wedding - now;
+  if (diff <= 0) {
+    ['cd-days','cd-hrs','cd-min','cd-sec'].forEach(id => document.getElementById(id).textContent = '🎉');
+    return;
+  }
+  document.getElementById('cd-days').textContent = Math.floor(diff / 86400000);
+  document.getElementById('cd-hrs').textContent  = Math.floor((diff % 86400000) / 3600000);
+  document.getElementById('cd-min').textContent  = Math.floor((diff % 3600000) / 60000);
+  document.getElementById('cd-sec').textContent  = Math.floor((diff % 60000) / 1000);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ── RSVP ── */
+function submitRSVP() {
+  const name   = document.getElementById('f-name').value.trim();
+  const attend = document.querySelector('input[name="attend"]:checked');
+  const msg    = document.getElementById('f-msg').value.trim();
+  if (!name)   { alert('من فضلك اكتب اسمك 😊'); return; }
+  if (!attend) { alert('من فضلك حدد إذا كنت هتحضر 😊'); return; }
+
+  document.getElementById('form-area').style.display = 'none';
+  const coming = attend.value === 'yes';
+  document.getElementById('success-title').textContent = `شكراً يا ${name}! 🎊`;
+  document.getElementById('success-sub').textContent   = coming
+    ? 'يسعدنا جداً حضورك معنا في هذا اليوم المميز! 🌸'
+    : 'شكراً على ردك، أنت في القلب دائماً! ❤️';
+  document.getElementById('success-area').classList.add('show');
+
+  if (msg) {
+    const card = document.createElement('div');
+    card.className = 'msg-card';
+    card.innerHTML = `<div class="msg-sender">${coming ? '✅' : '❌'} ${name}</div><div class="msg-text">"${msg}"</div>`;
+    document.getElementById('msg-list').prepend(card);
+  }
+}
+
+/* ── Scroll reveal ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
